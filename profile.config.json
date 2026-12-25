@@ -1,0 +1,23 @@
+{
+  "user": "lucashparis",
+  "firstName": "Lucas",
+  "lastName": "Paris",
+  "role": "Tech Lead & Fullstack Developer at Reufy",
+  "stack": "react · next.js · typescript · node · aws",
+  "kicker": "> I'm",
+  "accent": "#ff3b3b",
+  "highlight": "#ffb0a8",
+  "panelGlyph": "cloud",
+  "authorEmails": [
+    "lucashenriqueparis@gmail.com"
+  ],
+  "wheelCenter": [
+    625,
+    555
+  ],
+  "now": [
+    "leading the tech team at reufy",
+    "fullstack with react, next.js, node and aws",
+    "putting ai into production for clinics"
+  ]
+}
