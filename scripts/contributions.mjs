@@ -112,7 +112,7 @@ function renderTiles(total, past) {
   return tiles
     .map(([value, label], index) => {
       const x = MARGIN + index * span;
-      return `<path class="rule" d="M${x} 60h${span - 24}"/>${renderValue(x, 104, value)}${text("label", x, 126, label)}`;
+      return `<path class="rule" d="M${x} 60h${span - 24}"/>${renderValue(x, 104, value)}${text("label", x, 129, label)}`;
     })
     .join("");
 }
@@ -148,8 +148,8 @@ function renderStyle(config, font) {
 @font-face{font-family:Mono;src:url(data:font/woff2;base64,${font}) format("woff2")}
 text{font-family:Mono,ui-monospace,Consolas,monospace}
 .rule{stroke:#fff;stroke-opacity:.09}
-.title,.label,.foot{fill:#80747a;font-size:10px;letter-spacing:.14em}
-.foot{letter-spacing:0;font-size:10.5px}
+.title,.label,.foot{fill:#80747a;font-size:14px;letter-spacing:.08em}
+.foot{letter-spacing:0;font-size:13px}
 .value{fill:#e4dcde;font-size:33px}
 .bit{font-size:12px;text-anchor:middle;animation:in .7s ease-out backwards}
 .future{fill:#241c1f}
@@ -183,12 +183,12 @@ ${renderStyle(config, font)}
 ${renderMask(mark)}
 <rect width="${WIDTH}" height="${HEIGHT}" rx="6" fill="#070405"/>
 <circle cx="${MARGIN + 4}" cy="31" r="3.5" fill="${config.accent}"/>
-${text("title", MARGIN + 16, 34.5, `${year} · COMMIT STREAM`)}
+${text("title", MARGIN + 16, 36, `${year} · COMMIT STREAM`)}
 ${renderTiles(total, past)}
 ${renderAxes(days)}
 ${days.map((day) => renderDay(day, level, glyph)).join("")}
 ${text("foot", MARGIN, 318, `&gt; each mark is a day · ${MARKS.includes(glyph) ? glyph : "1"} means something moved forward`)}
-${text("foot", WIDTH - MARGIN - 136, 318, "less")}${legend.join("")}${text("foot", WIDTH - MARGIN - 28, 318, "more")}
+${text("foot", WIDTH - MARGIN - 136, 318, "less")}${legend.join("")}${text("foot", WIDTH - MARGIN - 32, 318, "more")}
 </svg>
 `;
 }

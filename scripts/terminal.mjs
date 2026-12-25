@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 const ROOT = new URL("../", import.meta.url);
 const WIDTH = 1000;
 const MARGIN = 40;
-const FONT_SIZE = 15;
+const FONT_SIZE = 17;
 const CHARACTER_WIDTH = FONT_SIZE * 0.6;
 const LINE_HEIGHT = 30;
 const FIRST_LINE = 108;
@@ -19,7 +19,7 @@ function renderLine(line, index, delay) {
   const x = MARGIN + 2 * CHARACTER_WIDTH;
   const timing = `animation:type ${line.length * CHARACTER_MS}ms steps(${line.length}) ${delay}ms forwards`;
   return `<text class="prompt" x="${MARGIN}" y="${y}">&gt;</text><text class="line" x="${x}" y="${y}">${escape(line)}</text>
-<rect class="cover" x="${x}" y="${y - 16}" width="${width}" height="23" style="--width:${width}px;${timing}"/>`;
+<rect class="cover" x="${x}" y="${y - 18}" width="${width}" height="26" style="--width:${width}px;${timing}"/>`;
 }
 
 function renderLines(lines) {
@@ -39,7 +39,7 @@ function renderSvg({ accent, now }, font) {
 <style>
 @font-face{font-family:Mono;src:url(data:font/woff2;base64,${font}) format("woff2")}
 text{font-family:Mono,ui-monospace,Consolas,monospace}
-.command{fill:#80747a;font-size:10px;letter-spacing:.14em}
+.command{fill:#80747a;font-size:14px;letter-spacing:.08em}
 .line{fill:#e4dcde;font-size:${FONT_SIZE}px}
 .prompt,.cursor{fill:${accent};font-size:${FONT_SIZE}px}
 .cover{fill:${BACKGROUND}}
@@ -51,7 +51,7 @@ text{font-family:Mono,ui-monospace,Consolas,monospace}
 </style>
 <rect width="${WIDTH}" height="${height}" rx="6" fill="${BACKGROUND}"/>
 <circle cx="${MARGIN + 4}" cy="31" r="3.5" fill="${accent}"/>
-<text class="command" x="${MARGIN + 16}" y="34.5">$ CAT NOW</text>
+<text class="command" x="${MARGIN + 16}" y="36">$ CAT NOW</text>
 <path class="rule" d="M${MARGIN} 62h${WIDTH - MARGIN * 2}"/>
 ${renderLines(now)}
 <text class="prompt" x="${MARGIN}" y="${cursorY}">&gt;</text><text class="cursor" x="${MARGIN + 2 * CHARACTER_WIDTH}" y="${cursorY}">_</text>

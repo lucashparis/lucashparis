@@ -85,12 +85,12 @@ def draw_rain(image, sprites, drops, frame):
 def draw_identity(draw, fonts, config, frame, accent):
     x = 56
     cursor = "_" if (frame // 5) % 2 else " "
-    draw.text((x, 190), f"{config['kicker']}{cursor}", font=fonts["small"], fill=accent)
+    draw.text((x, 186), f"{config['kicker']}{cursor}", font=fonts["small"], fill=accent)
     draw.text((x, 224), config["firstName"], font=fonts["first"], fill=TEXT)
     draw.text((x, 316), config["lastName"], font=fonts["last"], fill=TEXT)
     draw.text((x, 430), "//", font=fonts["role"], fill=accent)
-    draw.text((x + 30, 430), config["role"].upper(), font=fonts["role"], fill=(150, 138, 142))
-    draw.text((x, 466), config["stack"], font=fonts["small"], fill=(128, 96, 102))
+    draw.text((x + 34, 430), config["role"].upper(), font=fonts["role"], fill=(150, 138, 142))
+    draw.text((x, 470), config["stack"], font=fonts["small"], fill=(128, 96, 102))
 
 
 def throw_reveal(plain, identity, star, frame, accent):
@@ -113,8 +113,8 @@ def main():
     accent = ImageColor.getrgb(config["accent"])
     rng = random.Random(7)
     fonts = {
-        "small": load_font(folder, "Regular", 14),
-        "role": load_font(folder, "Regular", 15),
+        "small": load_font(folder, "Regular", 19),
+        "role": load_font(folder, "Regular", 20),
         "first": load_font(folder, "ExtraBold", 80),
         "last": load_font(folder, "Light", 80),
     }
